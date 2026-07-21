@@ -1,1 +1,29 @@
-# ZD-IDS
+# ZD-IDS : Framework Hybride de Détection d'Intrusions
+
+Ce dépôt contient le code source du framework **ZD-IDS**, un système de détection d'intrusions réseau basé sur la fusion adaptative des modèles **Random Forest** et **XGBoost**. Ce projet a été développé dans le cadre d'un travail de recherche académique en utilisant le jeu de données de référence **CICIDS2017**.
+
+## 📁 Structure du Projet
+* `main.py` : Point d'entrée pour l'entraînement hors-ligne et l'inférence.
+* `config.py` : Configuration des hyperparamètres et du seuil adaptatif $\alpha$.
+* `data_processor.py` : Module de nettoyage (NaN, Inf, doublons) et Feature Engineering.
+* `model_trainer.py` : Entraînement parallèle et optimisation par GridSearch.
+* `fusion_layer.py` : Cœur algorithmique gérant la couche de fusion et l'arbitrage des conflits.
+* `app.py` : Interface utilisateur et tableau de bord de supervision visuelle (Streamlit).
+
+## 🚀 Installation et Utilisation
+
+### 1. Cloner le projet
+```bash
+git clone https://github.com
+cd ZD-IDS
+```
+
+### 2. Installer les dépendances
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Exécuter l'Interface de Supervision
+```bash
+streamlit run app.py
+```
