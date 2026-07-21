@@ -10,6 +10,7 @@ Ce dépôt contient le code source du framework **ZD-IDS**, un système de déte
 * `fusion_layer.py` : Cœur algorithmique gérant la couche de fusion et l'arbitrage des conflits.
 * `app.py` : Interface utilisateur et tableau de bord de supervision visuelle (Streamlit).
 
+```
 ZD-IDS/
 ├── main.py              # Point d'entrée unique du framework
 ├── config.py            # Paramètres (seuils de fusion, chemins CICIDS17)
@@ -18,7 +19,12 @@ ZD-IDS/
 ├── fusion_layer.py      # Étape 6 : Règle de fusion adaptative  
 ├── alert_system.py      # Étapes 8 & 9 : Génération des alertes et logique du Dashboard
 └── app.py               # Interface utilisateur (Dashboard Streamlit)
+│
+└── notebooks_demonstration/   
+    ├── 1_exploration_et_processing.ipynb  # Visualisation des NaN, Inf, distribution
+    └── 2_entrainement_et_resultats.ipynb  # Courbes ROC, Matrices de confusion, GridSearch
 
+```
 
 ## 🚀 Installation et Utilisation
 
