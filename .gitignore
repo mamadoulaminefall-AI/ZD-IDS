@@ -1,0 +1,19 @@
+# Fichiers de données (Trop lourds)
+data/
+*.csv
+*.pcap
+
+# Modèles sauvegardés (Fichiers binaires lourds)
+saved_models/
+*.pkl
+*.h5
+
+# Environnement virtuel Python et Cache
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Fichiers de configuration IDE
+.vscode/
+.idea/
