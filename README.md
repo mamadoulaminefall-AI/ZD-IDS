@@ -12,6 +12,7 @@ Ce dépôt contient le code source du framework **ZD-IDS**, un système de déte
 
 ```
 ZD-IDS/
+│
 ├── main.py              # Point d'entrée unique du framework
 ├── config.py            # Paramètres (seuils de fusion, chemins CICIDS17)
 ├── data_processor.py    # Étapes 3 & 4 : Nettoyage (NaN, Inf) et normalisation
@@ -21,9 +22,21 @@ ZD-IDS/
 └── app.py               # Interface utilisateur (Dashboard Streamlit)
 │
 └── notebooks_demonstration/   
-    ├── 1_exploration_et_processing.ipynb  # Visualisation des NaN, Inf, distribution
-    └── 2_entrainement_et_resultats.ipynb  # Courbes ROC, Matrices de confusion, GridSearch
-
+│   ├── 1_exploration_et_processing.ipynb  # Visualisation des NaN, Inf, distribution
+│   └── 2_entrainement_et_resultats.ipynb  # Courbes ROC, Matrices de confusion, GridSearch
+│
+├── models/
+│   ├── random_forest/
+│   └── xgboost/
+│
+├── resultats/
+│   ├── figures/
+│   ├── metrics/
+│   └── reports/
+│
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
 ## 🚀 Installation et Utilisation
