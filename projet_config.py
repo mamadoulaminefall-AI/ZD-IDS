@@ -74,4 +74,19 @@ RANDOM_STATE = 42
 # ============================================================
 
 # --- SEUILS DE LA RÈGLE DE FUSION ADAPTATIVE ---
-FUSION_THRESHOLD = 0.75
+#FUSION_THRESHOLD = 0.75
+
+# ============================================================
+# PARAMÈTRES DU MODÈLE ET DE LA VALIDATION
+# ============================================================
+
+TEST_SIZE = 0.2
+RANDOM_STATE = 42
+N_SPLITS_CV = 3  # Validation croisée stratifiée à k=3 plis (adapté aux 2M+ lignes)
+
+# ============================================================
+# SEUIL DE FUSION ADAPTATIVE (τ)
+# ============================================================
+
+TAU_DEFAULT = 0.75
+TAU_GRID = [0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]

@@ -38,9 +38,8 @@ def load_and_merge_raw_data(raw_data_dir=config.RAW_DATA_DIR):
     # fusionner tous les DataFrames en un seul
     combined_df = pd.concat(df_list, ignore_index=True)
     
-    print (
-        f"✅ Données fusionnées. Dimensions finales:"
-        f" {combined_df.shape[0]} lignes, {combined_df.shape[1]} colonnes."
+    print ( f"Données fusionnées. Dimensions finales:"
+        f"{combined_df.shape[0]} lignes, {combined_df.shape[1]} colonnes."
     )
 
     return combined_df
@@ -75,8 +74,8 @@ def clean_and_process_data(df):
     print(f"{df_clean.shape}")
 
     # 1. ramplacer les valeurs infinies
-    df_clean = df_clean.replace([np.inf, -np.inf], np.nan, inplace=True  )
-    print("✅ Valeurs infinies remplacées par NaN.")
+    df_clean = df_clean.replace([np.inf, -np.inf], np.nan)
+    print("Valeurs infinies remplacées par NaN.")
 
     # 2. valeurs manquantes
     missing_before = df_clean.isnull().sum().sum()
@@ -85,7 +84,7 @@ def clean_and_process_data(df):
     df_clean = df_clean.dropna().copy()
     rows_removed_nan = ( rows_before_nan - len(df_clean))
     
-    print(f"✅ Valeurs manquantes traitées.")
+    print(f"Valeurs manquantes traitées.")
     print(f" Valeurs manquantes initiales :{missing_before:,}")
     print(f" Lignes supprimées :{rows_removed_nan:,}")
     
@@ -94,7 +93,7 @@ def clean_and_process_data(df):
     df_clean = df_clean.drop_duplicates().copy()
     dupliccates_removed = (rows_before_duplicates - len(df_clean))
 
-    print(f"✅ Doublons supprimés: {dupliccates_removed:,}")
+    print(f"Doublons supprimés: {dupliccates_removed:,}")
     
     # Contrôle final des dimensions du DataFrame nettoyé
     missing_remaining = df_clean.isnull().sum().sum()
@@ -106,6 +105,32 @@ def clean_and_process_data(df):
     print("Valeurs manquantes restantes : {missing_remaining}") 
     print("Valeurs infinies restantes : {inf_remaining}") 
     print("Doublons restants : {duplicates_remaining}")
+
+    # 4. SUPPRESSION DES VARIABLES 100 % NULLES
+    
+    zero_cols = [
+        "Bwd Avg Bulk Rate",
+        "Bwd Avg Packets/Bulk",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Bwd PSH Flags",
+        "Bwd URG Flags",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk"
+    ]
+
+    # Vérifier que les colonnes existent avant suppression
+    existing_zero_cols = [
+        col for col in zero_cols
+        if col in df_clean.columns
+    ]
+
+    df_clean = df_clean.drop(
+        columns=existing_zero_cols
+    ).copy()
+
+    print("\n Suppression des variables entièrement nulles terminée.")
+    print(f"Variables supprimées : {len(existing_zero_cols)}")
 
     return df_clean
 
@@ -138,6 +163,6 @@ if __name__ == "__main__":
 
         # Sauvegarder les données traitées
         save_processed_data(processed_df)
-        print("✅ Traitement des données terminé avec succès.")
+        print(" Traitement des données terminé avec succès.")
     except Exception as e:
         print(f"Erreur lors du traitement des données: {e}")
